@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "her-leadership-dna-2027",
+    "title": "Her Leadership DNA",
+    "imageAlt": "Her Leadership DNA",
+    "imageContain": true,
+    "category": "cDNA",
+    "kind": "Open-enrolment programme",
+    "dateLabel": "14 January to 13 May 2027",
+    "location": "Live virtual",
+    "summary": "Make your influence count. A five-month virtual leadership experience for senior women leaders, with a small cohort of 10–24 participants. Explore your strengths, build strategic influence and work on real leadership challenges with experienced facilitators and peers.\n\nEarly bird: US$3,800 per participant through 1 December 2026. Standard fee: US$4,500 from 2 December 2026.",
+    "overview": [],
+    "topics": [],
+    "links": [
+      {
+        "label": "Request more information",
+        "href": "https://www.surveymonkey.com/r/HCLDKWD"
+      },
+      {
+        "label": "Apply for the inaugural cohort",
+        "href": "https://www.surveymonkey.com/r/DM3FXP5"
+      },
+      {
+        "label": "Programme prospectus",
+        "href": "/events/her-leadership-dna-prospectus-2027.pdf",
+        "action": "download"
+      }
+    ],
+    "featured": true,
+    "status": "upcoming"
+  },
+  {
+    "slug": "executive-series-singapore-2026-06-11",
+    "title": "Executive Series",
+    "category": "cDNA",
+    "kind": "Speaker event",
+    "dateLabel": "11 June 2026",
+    "location": "Singapore",
+    "summary": "A privilege to host the first CDNA Executive Series, with Frasers.",
+    "overview": [],
+    "topics": [],
+    "imageAlt": "CorporateDNA Executive Series with Frasers in Singapore, 11 June 2026",
+    "status": "past"
+  },
+  {
+    "slug": "executive-series-singapore-2026-12-11",
+    "title": "Executive Series Singapore",
+    "category": "cDNA",
+    "kind": "Upcoming event",
+    "dateLabel": "11 December 2026",
+    "location": "Singapore",
+    "links": [
+      {
+        "label": "Request an invitation",
+        "href": "/contact"
+      }
+    ],
+    "summary": "Our Executive Series are an intimate, off-the record conversations with senior business leaders, heads of HR, Talent and learning, to explore the leadership, culture and technological shifts facing organizations today.\n\nAfter two successful events this year, we will be ending the year with our final one on December 11. If you’re a CHRO and not part of our community, please drop us a note and will make sure to include you in the invite.",
+    "imageAlt": "CorporateDNA Executive Series, 11 December 2026",
+    "imageContain": true,
+    "overview": [],
+    "topics": [],
+    "status": "upcoming"
+  }
+]
