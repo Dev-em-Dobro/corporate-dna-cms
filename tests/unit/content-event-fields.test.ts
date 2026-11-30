@@ -14,4 +14,14 @@ describe("event authoring", () => {
   it("requires the fields needed to render an event", () => {
     expect(eventSchema.safeParse({ title: event.title }).success).toBe(false);
   });
+  it("publishes multiple downloadable files alongside ordinary and legacy links", () => {
+    const links = [
+      { label: "Slides", href: "/slides.pdf", action: "download" },
+      { label: "Workbook", href: "/workbook.xlsx", action: "download" },
+      { label: "Preview", href: "/preview.pdf", action: "link" },
+      { label: "Contact", href: "/contact" },
+    ];
+    const parsed = eventSchema.parse({ ...event, links });
+    expect(defForType("event").toListItem(parsed).links).toEqual(links);
+  });
 });
