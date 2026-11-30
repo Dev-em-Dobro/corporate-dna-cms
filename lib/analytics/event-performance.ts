@@ -27,11 +27,11 @@ export type EventPerformance = {
   slug: string;
   views: number;
   clicks: number;
-  pdfClicks: number;
+  downloadClicks: number;
   buttons: { label: string; clicks: number }[];
 };
 export type PerformanceResult =
-  | { status: "ready"; listingViews: number; events: EventPerformance[]; clickSource: "buttons" | "downloads"; listingPdfDownloads: number }
+  | { status: "ready"; listingViews: number; events: EventPerformance[]; clickSource: "buttons" | "downloads" }
   | { status: "unconfigured" | "setup" | "unavailable" };
 
 function dimension(row: Row, index: number, fallback: string) {
@@ -43,12 +43,11 @@ function summarizePerformance(activity: Row[], clicks: Row[]): PerformanceResult
   const clickSource = clicks.length ? "buttons" : "downloads";
   const events = new Map<string, EventPerformance>();
   function forSlug(slug: string) {
-    const event = events.get(slug) ?? { slug, views: 0, clicks: 0, pdfClicks: 0, buttons: [] };
+    const event = events.get(slug) ?? { slug, views: 0, clicks: 0, downloadClicks: 0, buttons: [] };
     events.set(slug, event);
     return event;
   }
   let listingViews = 0;
-  let listingPdfDownloads = 0;
   for (const row of activity) {
     const path = dimension(row, 0, "");
     const match = /^\/events(?:\/([^/]+))?\/?$/.exec(path);
@@ -59,9 +58,9 @@ function summarizePerformance(activity: Row[], clicks: Row[]): PerformanceResult
     if (kind === "page_view") {
       if (slug) forSlug(slug).views += count;
       else listingViews += count;
-    } else if (kind === "file_download" && clickSource === "downloads") {
-      if (slug) forSlug(slug).pdfClicks += count;
-      else listingPdfDownloads += count;
+    } else if (kind === "select_content" && !slug) {
+      const owner = dimension(row, 2, "");
+      if (owner) forSlug(owner).downloadClicks += count;
     }
   }
   for (const row of clicks) {
@@ -69,7 +68,6 @@ function summarizePerformance(activity: Row[], clicks: Row[]): PerformanceResult
     const count = Number(row.metricValues[0].value);
     const label = dimension(row, 1, "Unlabelled button");
     event.clicks += count;
-    if (dimension(row, 2, "") === "pdf") event.pdfClicks += count;
     const button = event.buttons.find(item => item.label === label);
     if (button) button.clicks += count;
     else event.buttons.push({ label, clicks: count });
@@ -77,7 +75,7 @@ function summarizePerformance(activity: Row[], clicks: Row[]): PerformanceResult
   for (const event of events.values()) {
     event.buttons.sort((a, b) => b.clicks - a.clicks || a.label.localeCompare(b.label));
   }
-  return { status: "ready", listingViews, listingPdfDownloads, clickSource, events: [...events.values()].sort((a, b) => b.views - a.views || b.clicks - a.clicks || a.slug.localeCompare(b.slug)) };
+  return { status: "ready", listingViews, clickSource, events: [...events.values()].sort((a, b) => b.views - a.views || b.clicks - a.clicks || a.slug.localeCompare(b.slug)) };
 }
 
 class SetupError extends Error {}
@@ -95,7 +93,7 @@ const eventActivity = { andGroup: { expressions: [
   { orGroup: { expressions: [
     stringFilter("eventName", "page_view"),
     stringFilter("eventName", "event_cta_click"),
-    { andGroup: { expressions: [stringFilter("eventName", "file_download"), stringFilter("fileExtension", "pdf")] } },
+    { andGroup: { expressions: [stringFilter("eventName", "select_content"), stringFilter("contentType", "event_download"), stringFilter("pagePath", "/events/?", "FULL_REGEXP")] } },
   ] } },
 ] } };
 const detailedClicks = { andGroup: { expressions: [productionHost, eventPages, stringFilter("eventName", "event_cta_click")] } };
@@ -148,7 +146,7 @@ export async function loadEventPerformance(days: Period): Promise<PerformanceRes
     credentials ??= new JWT({ email, key: key.replace(/\\n/g, "\n"), scopes: ["https://www.googleapis.com/auth/analytics.readonly"] });
     const { token } = await credentials.getAccessToken();
     if (!token) return { status: "setup" };
-    const activity = await fetchRows(property, token, days, ["pagePath", "eventName"], eventActivity);
+    const activity = await fetchRows(property, token, days, ["pagePath", "eventName", "contentId"], eventActivity);
     let clicks: Row[] = [];
     if (activity.some(row => dimension(row, 1, "") === "event_cta_click")) {
       try {

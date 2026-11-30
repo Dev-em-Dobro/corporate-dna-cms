@@ -179,7 +179,7 @@ export const eventSchema = z.object({
   imageAlt: z.string().default(""),
   imageContain: z.boolean().default(false),
   links: z
-    .array(z.object({ label: z.string().min(1), href: z.string().min(1) }))
+    .array(z.object({ label: z.string().min(1), href: z.string().min(1), action: z.enum(["", "link", "download"]).optional() }))
     .default([]),
   status: z.enum(["upcoming", "past"]).default("upcoming"),
   featured: z.boolean().default(false),

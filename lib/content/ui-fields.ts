@@ -23,7 +23,8 @@ export type FieldKind =
 export interface SubFieldSpec {
   name: string;
   label: string;
-  kind: "text" | "textarea" | "url" | "media";
+  kind: "text" | "textarea" | "url" | "media" | "select";
+  options?: { value: string; label: string }[];
   required?: boolean;
   help?: string;
   /** For `media` sub-fields: the upload policy key (see FieldSpec.uploadField). */
@@ -222,6 +223,10 @@ export const FIELDS: Record<ContentType, FieldSpec[]> = {
       itemFields: [
         { name: "label", label: "Label", kind: "text", required: true },
         { name: "href", label: "URL or site path", kind: "text", required: true },
+        { name: "action", label: "Action on the events listing", kind: "select", options: [
+          { value: "", label: "Website default" }, { value: "link", label: "Open link" },
+          { value: "download", label: "Download file" },
+        ], help: "For downloads, use a direct file URL. External hosts must serve the file as an attachment." },
       ],
     },
   ],

@@ -1022,6 +1022,12 @@ function ObjectListInput({
                     uploadField={sf.uploadField}
                     disabled={disabled}
                   />
+                ) : sf.kind === "select" ? (
+                  <select id={subId} className={`${input} ${ring}`} value={row[sf.name] ?? ""}
+                    aria-describedby={describedBy} disabled={disabled}
+                    onChange={e => updateRow(i, sf.name, e.target.value)}>
+                    {sf.options?.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  </select>
                 ) : sf.kind === "textarea" ? (
                   <textarea
                     id={subId}
